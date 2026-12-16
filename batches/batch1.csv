@@ -1,0 +1,6 @@
+transaction_id,category,status,amount
+TX1001,travel,APPROVED,420
+TX1002,software,APPROVED,1250
+TX1003,office,PENDING,80
+TX1004,marketing,REJECTED,900
+TX1005,travel,APPROVED,750

@@ -1,0 +1,12 @@
+PAYMENT LEDGER REPORT
+Student ID: 241008575
+High-value threshold: amount > 750 USD
+Total transactions: 5
+APPROVED: 3
+PENDING: 1
+REJECTED: 1
+Total amount (USD): 2850.50
+Approved amount (USD): 1550.50
+High-value transactions: 2
+TX0002,software,APPROVED,751
+TX0003,office,PENDING,1200
