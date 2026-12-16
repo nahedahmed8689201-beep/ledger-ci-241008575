@@ -1,0 +1,38 @@
+name: Ledger CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  ledger-ci-gate:
+    name: ledger-ci-gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Run quality gate
+        run: ./scripts/check_ledger.sh
+
+      - name: Generate report and job summary
+        run: |
+          mkdir -p reports
+          ./scripts/generate_ledger.sh batches | tee reports/payment-ledger-report.txt
+          {
+            echo '## Payment Ledger Report'
+            echo '```'
+            cat reports/payment-ledger-report.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload report
+        uses: actions/upload-artifact@v6
+        with:
+          name: payment-ledger-report
+          path: reports/payment-ledger-report.txt
+          if-no-files-found: error
